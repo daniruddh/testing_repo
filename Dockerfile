@@ -1,12 +1,15 @@
-# Use a lightweight Linux image
 FROM alpine:latest
 
-# Install some common utilities
+# Install nginx and utilities
 RUN apk add --no-cache \
+    nginx \
     bash \
     curl \
     wget \
     git
 
-# Default command
-CMD ["/bin/sh"]
+# Optional: configure nginx to listen on 8080 if needed, or expose 8080
+EXPOSE 8080
+
+# Run nginx in foreground so container stays alive
+CMD ["nginx", "-g", "daemon off;"]
