@@ -1,5 +1,2 @@
----
-steps:
-  - name: Print current working directory
-    command: pwd
-
+pwd
+echo "Hello, World!"
